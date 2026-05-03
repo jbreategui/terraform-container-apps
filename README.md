@@ -1,17 +1,17 @@
 # EJ-AZ-04: Desplegar una aplicacion en Azure Container Apps
 
-## 🎯 Objetivo
+## Objetivo
 Aprovisionar una aplicacion contenerizada (nginx) en **Azure Container Apps** usando Terraform.
 Container Apps es la oferta serverless de Azure para correr contenedores sin gestionar nodos
 ni clusters de Kubernetes (equivalente a AWS Fargate / Google Cloud Run).
 
-## 📋 Conceptos Clave
+## Conceptos Clave
 - **Log Analytics Workspace:** repositorio de logs y metricas. Es un requisito previo del Environment.
 - **Container Apps Environment:** "cluster" logico aislado que aloja una o varias Container Apps y comparte red y logging.
 - **Container App:** la aplicacion en si (imagen, replicas, ingress, variables de entorno, escalado).
 - **Ingress externo:** expone la app en una URL publica HTTPS gestionada por Azure (`*.azurecontainerapps.io`).
 
-## 📁 Archivos
+## Archivos
 ```
 ej-az-04-container-apps/
 ├── main.tf
@@ -20,7 +20,7 @@ ej-az-04-container-apps/
 └── README.md
 ```
 
-## 🚀 Pasos
+## Pasos
 
 ### Paso 1: Asegurate de tener el RG asignado
 Este ejercicio depende del Resource Group asignado a cada alumno (por ejm `mod3lab2`).
@@ -64,7 +64,7 @@ terraform destroy \
   -auto-approve
 ```
 
-## ✅ Resultado Esperado
+## Resultado Esperado
 ```
 Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
 
@@ -75,7 +75,7 @@ environment_name           = "cae-utec-jose"
 log_analytics_workspace_id = "/subscriptions/.../workspaces/law-utec-jose-01"
 ```
 
-## 📝 Notas
+## Notas
 - La primera vez que se crea un Container Apps Environment en una suscripcion puede tardar 3-5 min.
 - Si recibes el error `MissingSubscriptionRegistration` para `Microsoft.App` o `Microsoft.OperationalInsights`,
   pide al docente que registre el provider o ejecuta:
